@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WA Plus</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="22" height="22" />
+    <h1>WA Plus</h1>
+    <label class="switch" title="Privacy blur (Alt+X)">
+      <input type="checkbox" id="blurEnabled" />
+      <span></span>
+    </label>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="privacy" aria-selected="true">Privacy</button>
+    <button role="tab" data-tab="lock">Lock</button>
+    <button role="tab" data-tab="theme">Theme</button>
+    <button role="tab" data-tab="chat">Chat</button>
+  </nav>
+
+  <!-- Privacy -->
+  <section data-panel="privacy">
+    <h2>Blur</h2>
+    <label class="row"><span>Message text</span><input type="checkbox" data-key="blur.messages" /></label>
+    <label class="row"><span>Photos &amp; videos</span><input type="checkbox" data-key="blur.media" /></label>
+    <label class="row"><span>Profile pictures</span><input type="checkbox" data-key="blur.avatars" /></label>
+    <label class="row"><span>Chat list names &amp; previews</span><input type="checkbox" data-key="blur.chatList" /></label>
+    <label class="row"><span>Open chat name</span><input type="checkbox" data-key="blur.header" /></label>
+    <h2>Behaviour</h2>
+    <label class="row"><span>Unblur on hover</span><input type="checkbox" data-key="unblurOnHover" /></label>
+    <label class="row"><span>Blur everything when window loses focus</span><input type="checkbox" data-key="blurWhenAway" /></label>
+    <label class="row col">
+      <span>Blur strength <output id="blurAmountOut"></output></span>
+      <input type="range" min="2" max="14" step="1" data-key="blurAmount" />
+    </label>
+    <p class="hint">Alt+X toggles blur on the WhatsApp tab.</p>
+  </section>
+
+  <!-- Lock -->
+  <section data-panel="lock" hidden>
+    <h2 id="pinTitle">Set a PIN</h2>
+    <form id="pinForm" autocomplete="off">
+      <input type="password" id="pinCurrent" inputmode="numeric" maxlength="12" placeholder="Current PIN" hidden />
+      <input type="password" id="pinNew" inputmode="numeric" maxlength="12" placeholder="New PIN (4–12 digits)" />
+      <input type="password" id="pinConfirm" inputmode="numeric" maxlength="12" placeholder="Confirm new PIN" />
+      <div class="btns">
+        <button type="submit" class="primary">Save PIN</button>
+        <button type="button" id="pinRemove" class="ghost" hidden>Remove PIN</button>
+      </div>
+      <p class="msg" id="pinMsg" aria-live="polite"></p>
+    </form>
+    <h2>Auto-lock</h2>
+    <label class="row"><span>Lock when WhatsApp opens</span><input type="checkbox" data-key="lockOnOpen" /></label>
+    <label class="row"><span>Lock after inactivity</span>
+      <select data-key="autoLockMinutes">
+        <option value="0">Never</option>
+        <option value="1">1 min</option>
+        <option value="5">5 min</option>
+        <option value="10">10 min</option>
+        <option value="30">30 min</option>
+        <option value="60">1 hour</option>
+      </select>
+    </label>
+    <button id="lockNow" class="primary wide">Lock now</button>
+    <p class="hint">Alt+L locks the WhatsApp tab.</p>
+  </section>
+
+  <!-- Theme -->
+  <section data-panel="theme" hidden>
+    <h2>Colour</h2>
+    <div class="swatches" id="swatches">
+      <button data-preset="none"><i style="background:#25d366"></i>Default</button>
+      <button data-preset="dim"><i style="background:#3b4a54"></i>Dim</button>
+      <button data-preset="warm"><i style="background:#c8a46a"></i>Warm</button>
+      <button data-preset="contrast"><i style="background:#0b141a;border:2px solid #fff"></i>Contrast</button>
+      <button data-preset="ocean"><i style="background:#2b8cf0"></i>Ocean</button>
+      <button data-preset="grape"><i style="background:#9b5cf6"></i>Grape</button>
+      <button data-preset="rose"><i style="background:#f0477d"></i>Rose</button>
+    </div>
+    <h2>Font</h2>
+    <select data-key="theme.font">
+      <option value="">WhatsApp default</option>
+      <option value="system-ui">System</option>
+      <option value="Inter">Inter (if installed)</option>
+      <option value="Georgia">Georgia</option>
+      <option value="'Courier New'">Courier New</option>
+      <option value="Verdana">Verdana</option>
+    </select>
+    <h2>Custom CSS</h2>
+    <textarea data-key="theme.customCss" rows="5" spellcheck="false" placeholder="#main { ... }"></textarea>
+    <p class="hint">Tip: use Ctrl/Cmd + and − to resize WhatsApp. Chrome remembers it.</p>
+  </section>
+
+  <!-- Chat -->
+  <section data-panel="chat" hidden>
+    <h2>Open chat without saving number</h2>
+    <form id="c2c" autocomplete="off">
+      <input id="c2cPhone" type="tel" placeholder="Number with country code, e.g. 919876543210" required />
+      <textarea id="c2cText" rows="3" placeholder="Message (optional)"></textarea>
+      <button type="submit" class="primary wide">Open chat</button>
+      <p class="msg" id="c2cMsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/*
+ * WA Plus — privacy blur rules.
+ * Every rule is gated by a class on <html> that content.js toggles:
+ *   wap-b-messages / wap-b-media / wap-b-avatars / wap-b-chatlist / wap-b-header
+ *   wap-hover  (unblur on hover)   wap-away (window unfocused)   wap-locked
+ * WhatsApp selectors live ONLY in this file. If WhatsApp changes its markup,
+ * this is the file to fix. Stable hooks used: #pane-side (chat list),
+ * #main (open chat), [role=row]/[role=listitem], .message-in/.message-out,
+ * .copyable-text / .selectable-text.
+ */
+
+:root {
+  --wap-blur: 6px;
+  /* Colour themes hue-rotate the whole app; this counter-rotation keeps
+     photos/videos true-colour. content.js sets it per theme. */
+  --wap-counter: hue-rotate(0deg);
+}
+
+#app img, #app video, #app canvas { filter: var(--wap-counter); }
+
+/* ---------- Open chat: message text ---------- */
+html.wap-b-messages #main .message-in .copyable-text,
+html.wap-b-messages #main .message-out .copyable-text,
+html.wap-b-messages #main [role="row"] .selectable-text {
+  filter: blur(var(--wap-blur));
+  transition: filter .15s ease;
+}
+
+/* ---------- Open chat: media ---------- */
+html.wap-b-media #main .message-in img,
+html.wap-b-media #main .message-out img,
+html.wap-b-media #main [role="row"] img,
+html.wap-b-media #main [role="row"] video,
+html.wap-b-media #main [role="row"] canvas {
+  filter: var(--wap-counter) blur(calc(var(--wap-blur) * 2));
+  transition: filter .15s ease;
+}
+
+/* ---------- Profile pictures ---------- */
+html.wap-b-avatars #pane-side img,
+html.wap-b-avatars #main header img,
+html.wap-b-avatars header img {
+  filter: var(--wap-counter) blur(var(--wap-blur));
+  transition: filter .15s ease;
+}
+
+/* ---------- Chat list: names + previews ---------- */
+html.wap-b-chatlist #pane-side [role="listitem"] span[dir],
+html.wap-b-chatlist #pane-side [role="row"] span[dir],
+html.wap-b-chatlist #pane-side [role="listitem"] span[title],
+html.wap-b-chatlist #pane-side [role="row"] span[title] {
+  filter: blur(var(--wap-blur));
+  transition: filter .15s ease;
+}
+
+/* ---------- Open chat header (contact name / status) ---------- */
+html.wap-b-header #main header span[dir],
+html.wap-b-header #main header span[title] {
+  filter: blur(var(--wap-blur));
+  transition: filter .15s ease;
+}
+
+/* ---------- Unblur on hover ---------- */
+html.wap-hover #main .message-in:hover *,
+html.wap-hover #main .message-out:hover *,
+html.wap-hover #main [role="row"]:hover *,
+html.wap-hover #pane-side [role="listitem"]:hover *,
+html.wap-hover #pane-side [role="row"]:hover *,
+html.wap-hover #main header:hover *,
+html.wap-hover header img:hover {
+  filter: none !important;
+}
+html.wap-hover #main [role="row"]:hover :is(img, video, canvas),
+html.wap-hover #main .message-in:hover :is(img, video, canvas),
+html.wap-hover #main .message-out:hover :is(img, video, canvas),
+html.wap-hover #pane-side [role="listitem"]:hover img,
+html.wap-hover #pane-side [role="row"]:hover img,
+html.wap-hover #main header:hover img,
+html.wap-hover header img:hover {
+  filter: var(--wap-counter) !important;
+}
+
+/* ---------- Away (window unfocused) and locked: blur the whole app ---------- */
+html.wap-away #app,
+html.wap-locked #app {
+  filter: blur(16px) !important;
+  transition: filter .2s ease;
+}
+html.wap-locked #app {
+  pointer-events: none !important;
+  user-select: none !important;
+}
